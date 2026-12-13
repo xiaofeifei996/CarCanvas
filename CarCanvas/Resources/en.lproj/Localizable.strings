@@ -71,7 +71,7 @@
 "CROP_WIDTH" = "Width (pixels)";
 "CROP_HEIGHT" = "Height (pixels)";
 "CROP_SIZE_HINT" = "For a better experience, enter the size of your CarPlay display area in pixels.";
-"CROP_SIZE_INVALID" = "Enter valid pixel dimensions: up to 16384 per side and 33554432 pixels in total.";
+"CROP_SIZE_INVALID" = "Enter valid pixel dimensions: up to 8192 per side and 8388608 pixels in total.";
 "CROP_RATIOS" = "Common ratios";
 "CROP_SYSTEM_SIZE" = "System size";
 "CROP_CUSTOM_SIZE_UNAVAILABLE" = "The system could not encode this custom size. Restore the system wallpaper size and try again.";

@@ -33,31 +33,17 @@ targets:
     type: application
     platform: iOS
     sources:
-      # .lproj resources are deliberately excluded here. The build script
-      # injects them into the .app after compilation, which keeps xcodegen
-      # from synthesising variant groups.
-      - path: CarCanvas
-        excludes:
-          - "Resources/**"
-          - "Info.plist"
-          - "CarCanvas.entitlements"
-          - "CarCanvas-Bridging-Header.h"
-      - path: vendor/hotd0g
-        excludes:
-          - "NOTICE.md"
-    dependencies:
-      - sdk: Security.framework
-      - sdk: FileProvider.framework
+      - path: LocalPreview
+      - path: CarCanvas/Shared/UI/Localization.swift
+      - path: CarCanvas/Assets.xcassets
     settings:
       base:
         PRODUCT_NAME: CarCanvas
-        PRODUCT_BUNDLE_IDENTIFIER: com.carcanvas.wq
+        PRODUCT_BUNDLE_IDENTIFIER: com.carcanvas.preview16
         INFOPLIST_FILE: CarCanvas/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        SWIFT_OBJC_BRIDGING_HEADER: CarCanvas/CarCanvas-Bridging-Header.h
-        HEADER_SEARCH_PATHS: "$(SRCROOT)/vendor/hotd0g $(SRCROOT)/CarCanvas/Features/Backend"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        CURRENT_PROJECT_VERSION: "9"
+        CURRENT_PROJECT_VERSION: "30116"
         MARKETING_VERSION: "3.0.1"
 
 schemes:

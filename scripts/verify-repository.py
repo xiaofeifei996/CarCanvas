@@ -361,7 +361,9 @@ print("== 8. Xcode project spec ==")
 spec = ROOT / "project.yml"
 if check(spec.is_file(), "project.yml exists", "project.yml missing"):
     t = spec.read_text(encoding="utf-8")
-    for token in ("name: CarCanvas", "vendor/hotd0g"):
+    check(all(x not in t for x in ['vendor/', 'BRIDGING_HEADER', 'Features/', 'FileProvider.framework']),
+          'local preview project has no external backend', 'unexpected backend in project')
+    for token in ("name: CarCanvas", "- path: LocalPreview", "com.carcanvas.preview16", "- path: CarCanvas/Assets.xcassets"):
         check(token in t, "project.yml contains %r" % token,
               "project.yml missing %r" % token)
     # XcodeGen options alone are insufficient: settings.base overrides them.

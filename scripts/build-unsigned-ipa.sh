@@ -39,10 +39,8 @@ xcodebuild \
 # minimum and introduce a required Swift runtime absent from older iOS.
 MIN_OS="$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist")"
 [ "$MIN_OS" = "16.0" ] || { echo "ERROR: expected MinimumOSVersion 16.0, got $MIN_OS"; exit 1; }
-if otool -L "$APP/CarCanvas" | grep -F '/usr/lib/swift/libswift_DarwinFoundation'; then
-  echo "ERROR: iOS 26-only DarwinFoundation runtime is linked"; exit 1
-fi
-xcrun vtool -show-build "$APP/CarCanvas"
+python3 scripts/check-local.py "$APP/CarCanvas"
+/usr/libexec/PlistBuddy -c "Add :BuildCommit string ${GITHUB_SHA:-local}" "$APP/Info.plist"
 
 echo "==> inject localizations into the .app bundle"
 for lang in "${LANGS[@]}"; do

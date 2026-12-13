@@ -71,7 +71,7 @@
 "CROP_WIDTH" = "宽度（像素）";
 "CROP_HEIGHT" = "高度（像素）";
 "CROP_SIZE_HINT" = "建议输入 CarPlay 窗口尺寸（像素），以获得更好的体验。";
-"CROP_SIZE_INVALID" = "请输入有效的像素宽高，每边不超过 16384，总像素不超过 33554432。";
+"CROP_SIZE_INVALID" = "请输入有效的像素宽高，每边不超过 8192，总像素不超过 8388608。";
 "CROP_RATIOS" = "常见比例";
 "CROP_SYSTEM_SIZE" = "系统尺寸";
 "CROP_CUSTOM_SIZE_UNAVAILABLE" = "系统无法编码自定义尺寸，请恢复系统壁纸尺寸后重试。";
