@@ -364,6 +364,10 @@ if check(spec.is_file(), "project.yml exists", "project.yml missing"):
     for token in ("name: CarCanvas", "vendor/hotd0g"):
         check(token in t, "project.yml contains %r" % token,
               "project.yml missing %r" % token)
+    # XcodeGen options alone are insufficient: settings.base overrides them.
+    check('IPHONEOS_DEPLOYMENT_TARGET: "16.0"' in t,
+          "effective compiler deployment target is iOS 16.0",
+          "base deployment target must match the advertised iOS 16 minimum")
 
 
 print()

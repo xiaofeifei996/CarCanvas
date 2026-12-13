@@ -34,6 +34,16 @@ xcodebuild \
 
 [ -d "$APP" ] || { echo "ERROR: $APP not found"; exit 1; }
 
+# Check the actual linked binary, not just the README or XcodeGen options.
+# A newer base deployment target can otherwise silently override the project
+# minimum and introduce a required Swift runtime absent from older iOS.
+MIN_OS="$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist")"
+[ "$MIN_OS" = "16.0" ] || { echo "ERROR: expected MinimumOSVersion 16.0, got $MIN_OS"; exit 1; }
+if otool -L "$APP/CarCanvas" | grep -F '/usr/lib/swift/libswift_DarwinFoundation'; then
+  echo "ERROR: iOS 26-only DarwinFoundation runtime is linked"; exit 1
+fi
+xcrun vtool -show-build "$APP/CarCanvas"
+
 echo "==> inject localizations into the .app bundle"
 for lang in "${LANGS[@]}"; do
   SRC="$ROOT/CarCanvas/Resources/$lang.lproj"

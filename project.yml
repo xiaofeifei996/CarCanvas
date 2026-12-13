@@ -10,7 +10,10 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    # Keep the effective compiler target aligned with options.deploymentTarget.
+    # A base setting of 26.0 overrides XcodeGen's generated target settings,
+    # links libswift_DarwinFoundation1 and makes the IPA abort on iOS 16.
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     CLANG_ENABLE_MODULES: YES
     ENABLE_STRICT_OBJC_MSGSEND: YES
